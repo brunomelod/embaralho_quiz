@@ -1,0 +1,238 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --primary-color: #5e548e;
+  --secondary-color: #9f86c0;
+  --accent-color: #be95c4;
+  --light-color: #e0b1cb;
+  --bg-color: #f9f9fb;
+  --text-color: #231942;
+  --white: #ffffff;
+  --correct-color: #4caf50;
+  --error-color: #e74c3c;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --border-radius: 12px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.quiz-container {
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  width: 90%;
+  max-width: 800px;
+  margin: 2rem;
+  padding: 2rem 3rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.quiz-header h1 {
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-header p {
+  color: var(--secondary-color);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+/* --- Botões --- */
+.quiz-button, .file-input-label {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0.5rem;
+  display: inline-block;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.quiz-button.primary, .file-input-label {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.quiz-button.primary:hover, .file-input-label:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.quiz-button.secondary {
+  background-color: var(--light-color);
+  color: var(--primary-color);
+}
+
+.quiz-button.secondary:hover {
+  background-color: var(--accent-color);
+}
+
+.quiz-button:disabled, .file-input-label:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.button-group {
+  margin-top: 1.5rem;
+}
+
+/* --- Upload de Arquivo --- */
+.file-input {
+  display: none;
+}
+
+.info-text {
+  color: #555;
+  margin-top: 1rem;
+}
+
+.error-text {
+  color: var(--error-color);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* --- Cartão do Quiz --- */
+.quiz-card {
+  background-color: var(--bg-color);
+  padding: 2rem;
+  margin: 1.5rem 0;
+  border-radius: var(--border-radius);
+  text-align: left;
+  border-left: 6px solid var(--primary-color);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.quiz-card:hover {
+  transform: translateY(-3px);
+}
+
+.question-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.options-list {
+  list-style: none;
+  padding: 0;
+}
+
+.option-item {
+  padding: 1rem;
+  margin: 0.75rem 0;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background-color: var(--white);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.option-item:hover {
+  background-color: #f3f3f8;
+  transform: translateX(3px);
+}
+
+.option-item.correct-answer {
+  background-color: var(--correct-color);
+  border-color: #388e3c;
+  color: var(--white);
+  font-weight: 700;
+  transform: scale(1.05);
+}
+
+/* --- Tela Final --- */
+.finished-screen .finished-title {
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.finished-screen p {
+  font-size: 1.1rem;
+  color: var(--secondary-color);
+}
+
+/* src/components/PDFQuiz/PDFQuiz.css -> ADICIONE NO FINAL */
+
+/* --- Estilos para Interatividade do Clique --- */
+
+.option-item {
+  /* Garante que o mouse vire uma "mãozinha" ao passar por cima */
+  cursor: pointer;
+  /* Uma borda sutil que vai mudar de cor */
+  border: 2px solid #ddd;
+}
+
+/* Efeito hover que só funciona ANTES de uma resposta ser selecionada */
+.option-item:not(.correct):not(.incorrect):hover {
+    background-color: #f0eafc; /* Cor suave de hover */
+    border-color: #9f86c0; /* Cor secundária da paleta */
+}
+
+/* Estilo para a opção selecionada que está INCORRETA */
+.option-item.incorrect {
+  background-color: #ffdde0;
+  border-color: #e74c3c;
+  color: #a82021;
+  font-weight: bold;
+}
+
+/* Estilo para a opção selecionada que está CORRETA */
+.option-item.correct {
+  background-color: #d1f7d3;
+  border-color: #4caf50;
+  color: #1a741e;
+  font-weight: bold;
+}
+
+
+/* --- Estilos para o Botão "Voltar ao Início" --- */
+
+.quiz-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: -0.5rem;
+  padding: 0 0.5rem;
+}
+
+.quiz-card-header .info-text {
+  margin: 0;
+}
+
+.quiz-reset-button {
+  background: none;
+  border: none;
+  color: #9f86c0; /* Cor secundária */
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.quiz-reset-button:hover {
+  color: #5e548e; /* Cor primária */
+}
